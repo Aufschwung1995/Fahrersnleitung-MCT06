@@ -4,12 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hale EUD77 Helfer (PDF-Bot)</title>
-  <meta name="description" content="Offline-Hilfe-Bot für die Hale-Anleitung (EUD77). PDF laden, durchsuchen & Antworten mit Seitenverweisen finden." />
+  <meta name="description" content="Offline-Hilfe-Bot für die Hale-Anleitung (EUD77). PDF laden, durchsuchen & Antworten mit Seitenverweisen finden – jetzt mit Seitenvorschau." />
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css" />
   <meta name="theme-color" content="#0d1321"/>
   <script defer src="app.js"></script>
-  <!-- PDF.js von CDN (nur im Browser geladen) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
@@ -59,9 +58,24 @@
       <input id="ask" type="text" placeholder="Frag etwas zur Anleitung …">
       <button id="btnAsk">Fragen</button>
     </div>
-    <p class="hint">Der Bot arbeitet ohne Internet. Er zeigt dir die relevantesten Textstellen inklusive Seitenzahl.</p>
+    <p class="hint">Der Bot arbeitet ohne Internet. Er zeigt dir die relevantesten Textstellen inklusive Seitenzahl und Vorschaubild.</p>
   </section>
 </main>
+
+<div id="viewerModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="PDF-Seitenanzeige">
+  <div class="modal-inner">
+    <div class="modal-bar">
+      <div id="viewerTitle">Seite</div>
+      <div class="spacer"></div>
+      <button id="zoomOut" title="Verkleinern">−</button>
+      <button id="zoomIn" title="Vergrößern">+</button>
+      <button id="closeModal" title="Schließen">×</button>
+    </div>
+    <div class="modal-body">
+      <canvas id="viewerCanvas"></canvas>
+    </div>
+  </div>
+</div>
 
 <footer>
   <small>Made for offline use · Deine Daten verlassen nie dein Gerät.</small>

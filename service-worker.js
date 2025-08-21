@@ -1,4 +1,4 @@
-const CACHE = 'hale-eud77-helfer-v1';
+const CACHE = 'hale-eud77-helfer-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -16,10 +16,9 @@ self.addEventListener('activate', e=>{
 });
 self.addEventListener('fetch', e=>{
   const url = new URL(e.request.url);
-  if(ASSETS.includes(url.pathname.replace(/.*\//,'')) || ASSETS.includes('.'+url.pathname.replace(self.location.origin,''))){
-    e.respondWith(caches.match(e.request).then(r=> r || fetch(e.request)));
+  if(url.pathname.endsWith('.pdf')){
+    e.respondWith(fetch(e.request).catch(()=> caches.match(e.request)));
     return;
   }
-  // For cross-origin (like PDF links), just pass through
-  e.respondWith(fetch(e.request).catch(()=> caches.match('./index.html')));
+  e.respondWith(caches.match(e.request).then(r=> r || fetch(e.request)));
 });
