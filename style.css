@@ -1,0 +1,33 @@
+
+:root{
+  --bg:#0d1321; --card:#ffffff; --ink:#0d1321; --muted:#5a6788; --accent:#1a73e8;
+  --chip:#eef3ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f6f7fb;color:var(--ink)}
+header{padding:20px 16px;background:linear-gradient(180deg,var(--bg),#192038);color:white;position:sticky;top:0;z-index:1}
+h1{margin:0 0 6px 0;font-size:clamp(20px,5vw,28px)}
+.sub{margin:0;color:#cbd4ff}
+main{padding:16px;display:grid;gap:18px;max-width:900px;margin:0 auto}
+section{background:var(--card);border-radius:14px;padding:14px 12px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+h2{margin:4px 8px 10px;font-size:18px}
+.load-row,.search-row{display:flex;gap:8px;padding:8px}
+.load-row input,.search-row input,.composer input{flex:1;padding:12px;border:1px solid #e1e6f6;border-radius:12px;outline:none}
+button{padding:12px 14px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.or{text-align:center;color:var(--muted);padding:0 0 8px}
+.dropzone{display:block;border:2px dashed #c8d1ee;border-radius:14px;padding:18px;text-align:center;color:var(--muted);background:#fafbff;cursor:pointer}
+.hint{color:var(--muted);margin:8px}
+.hidden{display:none}
+#loadStatus{padding:8px;margin:8px;border-radius:12px;background:#fafbff;color:#334;word-break:break-word}
+.toc{display:flex;flex-wrap:wrap;gap:8px;padding:0 8px 8px}
+.toc .chip{background:var(--chip);border:1px solid #dbe7ff;color:#1c3b7a;border-radius:999px;padding:8px 12px;cursor:pointer}
+.result{padding:10px 12px;border:1px solid #ecf0fb;border-radius:12px;margin:8px;background:#fff}
+.result .where{font-size:12px;color:var(--muted)}
+mark{background:#fff3a6}
+.chatlog{display:flex;flex-direction:column;gap:10px;padding:8px;max-height:50vh;overflow:auto}
+.msg{padding:10px 12px;border-radius:12px;max-width:85%}
+.user{align-self:flex-end;background:#e8f0ff}
+.bot{align-self:flex-start;background:#fff}
+.composer{display:flex;gap:8px;padding:8px}
+footer{padding:16px;text-align:center;color:var(--muted)}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hale EUD77 Helfer (PDF-Bot)</title>
+  <meta name="description" content="Offline-Hilfe-Bot für die Hale-Anleitung (EUD77). PDF laden, durchsuchen & Antworten mit Seitenverweisen finden." />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#0d1321"/>
+  <script defer src="app.js"></script>
+  <!-- PDF.js von CDN (nur im Browser geladen) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Hale&nbsp;EUD77&nbsp;Helfer</h1>
+  <p class="sub">Lade die Anleitung als PDF und stelle Fragen – alles bleibt auf deinem Gerät.</p>
+  <button id="installBtn" hidden>Auf Startbildschirm installieren</button>
+</header>
+
+<main>
+  <section class="loader">
+    <h2>1) Anleitung laden</h2>
+    <div class="load-row">
+      <input id="pdfUrl" type="url" placeholder="PDF-Link einfügen (z. B. von hale.at)"/>
+      <button id="btnLoadUrl">Laden</button>
+    </div>
+    <div class="or">oder</div>
+    <label class="dropzone" for="fileIn">
+      <input id="fileIn" type="file" accept="application/pdf" hidden>
+      <strong>PDF hierher ziehen</strong><br/>
+      <span>…oder tippe, um eine Datei auszuwählen</span>
+    </label>
+    <p class="hint">
+      Tipp: Wenn der Link CORS blockiert, lade die PDF einmal herunter und ziehe die Datei hier hinein.
+    </p>
+    <div id="loadStatus"></div>
+  </section>
+
+  <section id="quick" class="hidden">
+    <h2>2) Schnellzugriff</h2>
+    <div id="toc" class="toc"></div>
+  </section>
+
+  <section id="searchSec" class="hidden">
+    <h2>3) Suche</h2>
+    <div class="search-row">
+      <input id="q" type="search" placeholder="z. B. Schicht beginnen, Pausen, EUD77, Zuschlag …">
+      <button id="btnSearch">Suchen</button>
+    </div>
+    <div id="searchResults"></div>
+  </section>
+
+  <section id="chatSec" class="hidden">
+    <h2>4) Frag den Bot</h2>
+    <div id="chatlog" class="chatlog"></div>
+    <div class="composer">
+      <input id="ask" type="text" placeholder="Frag etwas zur Anleitung …">
+      <button id="btnAsk">Fragen</button>
+    </div>
+    <p class="hint">Der Bot arbeitet ohne Internet. Er zeigt dir die relevantesten Textstellen inklusive Seitenzahl.</p>
+  </section>
+</main>
+
+<footer>
+  <small>Made for offline use · Deine Daten verlassen nie dein Gerät.</small>
+</footer>
+
+</body>
+</html>
